@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAPKI - Хочете собаку, але не знаєте, чи справитеся?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+        body {
+            font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #131313;
+            background: #F9F7E8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #AEC2F8 0%, #c7e9f1 50%, #e3f2fd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="paws" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M20 15 Q15 10 25 10 Q35 10 30 15 Q35 20 25 25 Q15 25 20 15" fill="%23ffffff" opacity="0.1"/><circle cx="15" cy="30" r="3" fill="%23ffffff" opacity="0.1"/><circle cx="35" cy="30" r="3" fill="%23ffffff" opacity="0.1"/><circle cx="20" cy="35" r="3" fill="%23ffffff" opacity="0.1"/><circle cx="30" cy="35" r="3" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="400" height="400" fill="url(%23paws)"/></svg>');
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #131313;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            margin-bottom: 40px;
+            color: #424245;
+            font-weight: 600;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #2759DD;
+            color: white;
+            padding: 16px 32px;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 980px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(39, 89, 221, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(39, 89, 221, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2759DD;
+            padding: 16px 32px;
+            font-size: 17px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 980px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #131313;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            text-align: center;
+            color: #6e6e73;
+            margin-bottom: 80px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fce7f3 0%, #f9a8d4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin: 0 auto 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        .about-name {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #131313;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .about-title {
+            font-size: 1.1rem;
+            color: #AEC2F8;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 32px 24px;
+            background: #f9fafb;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .stat-number {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #AEC2F8;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #6e6e73;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Target Section */
+        .target {
+            background: #F9F7E8;
+        }
+
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .target-item {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .target-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .target-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #AEC2F8, #2759DD);
+        }
+
+        .target-item-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .target-item-text {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #131313;
+        }
+
+        /* Content Grid */
+        .content {
+            background: white;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .content-item {
+            background: #f9fafb;
+            padding: 40px;
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid #f1f5f9;
+            position: relative;
+        }
+
+        .content-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .content-item-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .content-item h3 {
+            font-family: 'Nunito', sans-serif;
+            color: #131313;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+        }
+
+        .content-item p {
+            color: #6e6e73;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* Results Section */
+        .results {
+            background: linear-gradient(135deg, #AEC2F8 0%, #2759DD 100%);
+            color: white;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .result-item {
+            background: rgba(255,255,255,0.15);
+            padding: 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .result-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-4px);
+        }
+
+        .result-item h3 {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            text-transform: uppercase;
+        }
+
+        .result-item p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #F9F7E8;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 4rem;
+            color: #AEC2F8;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: serif;
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #131313;
+            margin-bottom: 24px;
+            padding-left: 40px;
+            font-weight: 600;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #AEC2F8;
+            text-align: right;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #f9a8d4 0%, #fce7f3 100%);
+            text-align: center;
+        }
+
+        .cta .section-title {
+            color: #1d1d1f;
+        }
+
+        .price-card {
+            background: white;
+            max-width: 400px;
+            margin: 0 auto 40px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .price {
+            font-family: 'Nunito', sans-serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: #2759DD;
+            margin-bottom: 8px;
+        }
+
+        .price-subtitle {
+            color: #6e6e73;
+            font-size: 1rem;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .price-note {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: #6e6e73;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+                text-align: center;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 80px 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 280px;
+                justify-content: center;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .target-grid, .content-grid, .results-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Хочете собаку, але не знаєте, чи справитеся?</h1>
+                <p class="subtitle">Вже 2,5 роки ми в LAPKI вивчаємо цуценят і заводчиків і все, що з ними пов'язано</p>
+                <div class="hero-buttons">
+                    <a href="https://secure.wayforpay.com/button/b6a57aff08d46" class="btn-primary">
+                        Придбати за 849₴ 💳
+                    </a>
+                    <a href="#about" class="btn-secondary">Дізнатися більше</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <h2 class="section-title">Привіт! Мене звати Діана</h2>
+            <p class="section-subtitle">Засновниця проєкту LAPKI</p>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="avatar">👩‍🦰</div>
+                    <div class="about-name">Діана</div>
+                    <div class="about-title">Експерт з собак</div>
+                </div>
+                <div class="about-text">
+                    <p style="font-size: 1.2rem; line-height: 1.7; color: #131313; margin-bottom: 24px; font-weight: 600;">З дитинства мріяла про власного четвероногого друга, але довго не наважувалася. Жила в орендованій квартирі де не дозволялось мати тваринку.</p>
+                    
+                    <p style="font-size: 1.2rem; line-height: 1.7; color: #131313; margin-bottom: 24px; font-weight: 600;">Але так хотілося проводити час з песиками!</p>
+                    
+                    <p style="font-size: 1.2rem; line-height: 1.7; color: #131313; font-weight: 600;">Саме тому з'явився проєкт LAPKI – щоб я та інші люди з подібним бажанням могли спілкуватися з собачками.</p> тому з'явився проєкт LAPKI – щоб я та інші люди з подібним бажанням могли спілкуватися з собачками.</p>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">2.5</span>
+                    <div class="stat-label">роки досвіду</div>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100+</span>
+                    <div class="stat-label">цуценят</div>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">8</span>
+                    <div class="stat-label">студій йоги</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="section target">
+        <div class="container">
+            <h2 class="section-title">Чому цей гайд для вас?</h2>
+            <p class="section-subtitle">Якщо ви впізнаєте себе хоча б в одному пункті</p>
+            
+            <div class="target-grid">
+                <div class="target-item">
+                    <span class="target-item-icon">🌟</span>
+                    <div class="target-item-text">Мрієте про собаку, але не знаєте, з чого почати</div>
+                </div>
+                <div class="target-item">
+                    <span class="target-item-icon">😰</span>
+                    <div class="target-item-text">Хвилюєтесь, чи готові до такої відповідальності</div>
+                </div>
+                <div class="target-item">
+                    <span class="target-item-icon">⏰</span>
+                    <div class="target-item-text">Не хочете витрачати десятки годин на пошук інформації</div>
+                </div>
+                <div class="target-item">
+                    <span class="target-item-icon">❌</span>
+                    <div class="target-item-text">Боїтесь зробити помилки у виборі породи або заводчика</div>
+                </div>
+                <div class="target-item">
+                    <span class="target-item-icon">✨</span>
+                    <div class="target-item-text">Хочете легкої адаптації в перші місяці</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="section content">
+        <div class="container">
+            <h2 class="section-title">Що ви отримаєте</h2>
+            <p class="section-subtitle">Все, що потрібно майбутньому власнику цуцика</p>
+            
+            <div class="content-grid">
+                <div class="content-item">
+                    <span class="content-item-icon">✅</span>
+                    <h3>Тест готовності</h3>
+                    <p>Дізнайтеся, чи дійсно ви готові до собаки прямо зараз</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">💰</span>
+                    <h3>Калькулятор витрат</h3>
+                    <p>Детальний розрахунок бюджету на перші 6 місяців з цінами для України</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🏠</span>
+                    <h3>Де взяти собаку</h3>
+                    <p>Притулок vs розплідник: переваги, недоліки та на що звертати увагу</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🔍</span>
+                    <h3>Уникнути шахраїв</h3>
+                    <p>Green flags і red flags заводчиків + список важливих питань</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🐕‍🦺</span>
+                    <h3>Вибір породи</h3>
+                    <p>Породи для квартири, сім'ї з дітьми, активних людей + гіпоалергенні</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🛍️</span>
+                    <h3>Чек-лист покупок</h3>
+                    <p>Повний список речей + облаштування зон в квартирі та безпека</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🌙</span>
+                    <h3>Перші дні</h3>
+                    <p>Як зробити адаптацію максимально комфортною для всіх</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🚽</span>
+                    <h3>Туалетне привчання</h3>
+                    <p>Покрокова інструкція, яка працює (без тиканя носом!)</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🎓</span>
+                    <h3>Перші тренування</h3>
+                    <p>Базові команди та принципи виховання з перших днів</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">🚶‍♀️</span>
+                    <h3>Прогулянки</h3>
+                    <p>Від домашнього привчання до впевнених виходів на вулицю</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">👥</span>
+                    <h3>Соціалізація</h3>
+                    <p>Правило 12: як познайомити щеня з світом правильно</p>
+                </div>
+                <div class="content-item">
+                    <span class="content-item-icon">💙</span>
+                    <h3>Puppy Blues</h3>
+                    <p>Що робити з втомою та сумнівами (це абсолютно нормально!)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section results">
+        <div class="container">
+            <h2 class="section-title">Ваш результат</h2>
+            <p class="section-subtitle">Що зміниться після прочитання гайду</p>
+            
+            <div class="results-grid">
+                <div class="result-item">
+                    <h3>Замість хаосу</h3>
+                    <p>Структурований план дій</p>
+                </div>
+                <div class="result-item">
+                    <h3>Замість страхів</h3>
+                    <p>Упевненість у рішеннях</p>
+                </div>
+                <div class="result-item">
+                    <h3>Замість помилок</h3>
+                    <p>Економія часу й грошей</p>
+                </div>
+                <div class="result-item">
+                    <h3>Замість стресу</h3>
+                    <p>Насолода від нового друга</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">Відгуки клієнтів</h2>
+            <p class="section-subtitle">Історії тих, хто вже змінив своє життя</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        Діана, дякую! Завдяки твоєму гайду я обрала чудового заводчика і уникнула кількох пасток. Мій Макс адаптувався за тиждень!
+                    </div>
+                    <div class="testimonial-author">— Оксана, власниця лабрадора</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        Калькулятор витрат врятував мене від фінансових сюрпризів. Бюджет заклав правильно, все пройшло гладко.
+                    </div>
+                    <div class="testimonial-author">— Андрій, власник французького бульдога</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta" id="cta">
+        <div class="container">
+            <h2 class="section-title">Почніть свій шлях зараз</h2>
+            <p class="section-subtitle">Отримайте гайд і змініть своє життя на краще</p>
+            
+            <div class="price-card">
+                <div class="price">849₴</div>
+                <div class="price-subtitle">Миттєвий доступ до гайду</div>
+                <div class="price-note">
+                    <strong>У вартість входить:</strong><br>
+                    • Повний гайд з усіма розділами<br>
+                    • Посилання на Google форму для ваших питань<br>
+                    • Доступ до щотижневих відповідей від спеціалістів
+                </div>
+            </div>
+            
+            <a href="https://secure.wayforpay.com/button/b6a57aff08d46" class="btn-primary" style="font-size: 1.2rem; padding: 20px 40px;">
+                Придбати гайд зараз 🚀
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const animateElements = document.querySelectorAll('.target-item, .content-item, .result-item, .testimonial, .stat');
+            animateElements.forEach(el => observer.observe(el));
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some micro-interactions
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px) scale(1.02)';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
